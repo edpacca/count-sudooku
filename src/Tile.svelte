@@ -1,8 +1,36 @@
-<script lang=ts>
-    export let value: number;
+<script lang="ts">
+    import { hoverStore } from "./lib/hoverStore";
+
+    const { value, c }: { value: number; c: [number, number] } = $props();
+
+    const isHovered = $derived.by(() => {
+        const hovered = $hoverStore.hovered;
+        return hovered !== null && hovered[0] === c[0] && hovered[1] === c[1];
+    });
+
+    const inHoveredLine = $derived.by(() => {
+        const hovered = $hoverStore.hovered;
+        if (!hovered || isHovered) return false;
+        return hovered[0] === c[0] || hovered[1] === c[1];
+    });
+
+    function handleEnter() {
+        hoverStore.dispatch({ type: "hover", c });
+    }
+
+    function handleLeave() {
+        hoverStore.dispatch({ type: "unhover" });
+    }
 </script>
 
-<div class="tile center">
+<!-- svelte-ignore a11y_no_static_element_interactions -->
+<div
+    class="tile center"
+    class:hovered={isHovered}
+    class:in-hovered-line={inHoveredLine}
+    onmouseenter={handleEnter}
+    onmouseleave={handleLeave}
+>
     {value}
 </div>
 
@@ -17,7 +45,12 @@
         font-weight: bold;
     }
 
-    .tile:hover {
+    .tile.hovered {
         background-color: var(--highlight);
+    }
+
+    .tile.in-hovered-line {
+        background-color: color-mix(in srgb, var(--highlight) 35%, var(--bg));
+
     }
 </style>
