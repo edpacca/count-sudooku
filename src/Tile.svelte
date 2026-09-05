@@ -1,5 +1,6 @@
 <script lang="ts">
     import { hoverStore } from "./lib/hoverStore";
+    import { selectStore } from "./lib/selectStore";
     import { gameStore } from "./lib/gameStore";
     import { SOLUTION } from "./lib/data";
     import { isCorrect } from "./lib/sudoku";
@@ -29,6 +30,10 @@
         hoverStore.dispatch({ type: "unhover" });
     }
 
+    function handleClick() {
+        selectStore.dispatch({ type: "select", i });
+    }
+
     function handleInput(e: Event) {
         const raw = (e.target as HTMLInputElement).value;
         const digit = Number(raw.slice(-1));
@@ -43,8 +48,10 @@
     class="tile center"
     class:hovered={isHovered}
     class:in-hovered-line={inHoveredLine}
+    class:selected={$selectStore.selected === i}
     onmouseenter={handleEnter}
     onmouseleave={handleLeave}
+    onclick={handleClick}
 >
     {#if given}
         <span class="given">{value}</span>
@@ -77,6 +84,11 @@
 
     .tile.in-hovered-line {
         background-color: color-mix(in srgb, var(--highlight) 35%, var(--bg));
+    }
+
+    .tile.selected {
+        outline: 3px solid var(--accent);
+        outline-offset: -3px;
     }
 
     .given {
