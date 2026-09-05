@@ -1,7 +1,7 @@
 <script lang="ts">
     import Board from "./Board.svelte";
-    import type { Tile } from "./types";
-    export let boards: Tile[][]
+    import type { Cell } from "./types";
+    export let boards: Cell[][]
 </script>
 
 <div class="grid">

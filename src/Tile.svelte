@@ -1,7 +1,14 @@
 <script lang="ts">
     import { hoverStore } from "./lib/hoverStore";
+    import { gameStore } from "./lib/gameStore";
+    import { SOLUTION } from "./lib/data";
+    import { isCorrect } from "./lib/sudoku";
 
-    const { value, c }: { value: number; c: [number, number] } = $props();
+    const { c, i }: { c: [number, number]; i: number } = $props();
+
+    const value = $derived($gameStore.values[i]);
+    const given = $derived($gameStore.given[i]);
+    const correct = $derived(isCorrect(i, value, SOLUTION));
 
     const isHovered = $derived.by(() => {
         const hovered = $hoverStore.hovered;
@@ -21,6 +28,14 @@
     function handleLeave() {
         hoverStore.dispatch({ type: "unhover" });
     }
+
+    function handleInput(e: Event) {
+        const raw = (e.target as HTMLInputElement).value;
+        const digit = Number(raw.slice(-1));
+        const next = digit >= 1 && digit <= 9 ? digit : 0;
+        (e.target as HTMLInputElement).value = next ? String(next) : "";
+        gameStore.dispatch({ type: "setValue", index: i, value: next });
+    }
 </script>
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
@@ -31,7 +46,19 @@
     onmouseenter={handleEnter}
     onmouseleave={handleLeave}
 >
-    {value}
+    {#if given}
+        <span class="given">{value}</span>
+    {:else}
+        <input
+            class="user-input"
+            class:correct={value !== 0 && correct}
+            class:incorrect={value !== 0 && !correct}
+            value={value ? value : ""}
+            maxlength="1"
+            inputmode="numeric"
+            oninput={handleInput}
+        />
+    {/if}
 </div>
 
 <style>
@@ -42,7 +69,6 @@
         min-height: 1em;
         background-color: var(--theme);
         font-size: 1.5em;
-        font-weight: bold;
     }
 
     .tile.hovered {
@@ -51,6 +77,33 @@
 
     .tile.in-hovered-line {
         background-color: color-mix(in srgb, var(--highlight) 35%, var(--bg));
+    }
 
+    .given {
+        font-weight: bold;
+    }
+
+    .user-input {
+        width: 100%;
+        height: 100%;
+        border: none;
+        background: transparent;
+        text-align: center;
+        font-size: 1em;
+        font-family: inherit;
+        font-weight: normal;
+        padding: 0;
+    }
+
+    .user-input:focus {
+        outline: none;
+    }
+
+    .user-input.correct {
+        color: green;
+    }
+
+    .user-input.incorrect {
+        color: red;
     }
 </style>

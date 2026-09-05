@@ -1,8 +1,8 @@
-import type { BoardValues, Tile } from "../types"
+import type { BoardValues } from "../types"
 import { getBoards } from "./sudoku"
 
 // One complete, valid, solved sudoku board (row-major).
-const SOLVED_VALUES: BoardValues = [
+export const SOLUTION: BoardValues = [
     5, 3, 4, 6, 7, 8, 9, 1, 2,
     6, 7, 2, 1, 9, 5, 3, 4, 8,
     1, 9, 8, 3, 4, 2, 5, 6, 7,
@@ -14,13 +14,19 @@ const SOLVED_VALUES: BoardValues = [
     3, 4, 5, 2, 8, 6, 1, 7, 9,
 ]
 
-function toTiles(values: BoardValues): Tile[] {
-    return values.map((v, i) => ({
-        c: [Math.floor(i / 9), i % 9],
-        v,
-    }))
-}
+// 1 = given clue kept from SOLUTION, 0 = blank for the player to fill in.
+const KEEP_MASK = [
+    1, 0, 0, 1, 0, 1, 0, 1, 0,
+    0, 0, 1, 0, 0, 1, 0, 0, 1,
+    0, 1, 0, 0, 1, 0, 1, 0, 0,
+    1, 0, 0, 0, 1, 0, 1, 0, 1,
+    0, 0, 1, 1, 0, 0, 1, 0, 0,
+    0, 1, 0, 0, 0, 1, 0, 1, 0,
+    1, 0, 1, 0, 1, 0, 0, 1, 0,
+    0, 0, 0, 1, 1, 0, 1, 0, 0,
+    0, 1, 0, 0, 0, 1, 0, 0, 1,
+]
 
-export const FULL_BOARD: Tile[] = toTiles(SOLVED_VALUES)
-export const BOARDS = getBoards(SOLVED_VALUES)
+export const PUZZLE: BoardValues = SOLUTION.map((v, i) => (KEEP_MASK[i] ? v : 0))
 
+export const BOARDS = getBoards()
