@@ -71,11 +71,11 @@
 <style>
     .tile {
         aspect-ratio: 1;
-        border: 2px solid green;
+        border: 2px solid var(--border);
         min-width: 1em;
         min-height: 1em;
-        background-color: var(--theme);
-        font-size: 1.5em;
+        font-size: 2rem;
+        font-family: mono;
     }
 
     .tile.hovered {
@@ -83,12 +83,12 @@
     }
 
     .tile.in-hovered-line {
-        background-color: color-mix(in srgb, var(--highlight) 35%, var(--bg));
+        background-color: color-mix(in srgb, var(--highlight) 35%, white);
     }
 
     .tile.selected {
-        outline: 3px solid var(--accent);
-        outline-offset: -3px;
+        outline: 0.25rem solid var(--highlight);
+        outline-offset: -0.25rem;
     }
 
     .given {
@@ -101,9 +101,9 @@
         border: none;
         background: transparent;
         text-align: center;
-        font-size: 1em;
+        font-size: inherit;
         font-family: inherit;
-        font-weight: normal;
+        font-weight: bold;
         padding: 0;
     }
 

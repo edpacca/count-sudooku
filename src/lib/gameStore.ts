@@ -10,7 +10,8 @@ export type GameState = {
 
 export type GameAction =
     | { type: "setValue"; index: number; value: number }
-    | { type: "toggleEliminated"; index: number; value: number };
+    | { type: "toggleEliminated"; index: number; value: number }
+    | { type: "resetEliminated"; index: number };
 
 const reducer: Reducer<GameState, GameAction> = (state, action) => {
     switch (action.type) {
@@ -19,6 +20,13 @@ const reducer: Reducer<GameState, GameAction> = (state, action) => {
             const values = [...state.values];
             values[action.index] = action.value;
             return { ...state, values };
+        }
+        case "resetEliminated": {
+            if (state.given[action.index]) return state;
+            const eliminated = [...state.eliminated];
+            const rows = Array(9).fill(true)
+            eliminated[action.index] = rows;
+            return { ...state, eliminated };
         }
         case "toggleEliminated": {
             if (state.given[action.index]) return state;
@@ -34,7 +42,7 @@ const reducer: Reducer<GameState, GameAction> = (state, action) => {
 const initialState: GameState = {
     values: [...PUZZLE],
     given: PUZZLE.map((v) => v !== 0),
-    eliminated: PUZZLE.map(() => Array(9).fill(false)),
+    eliminated: PUZZLE.map(() => Array(9).fill(true)),
 };
 
 export const gameStore = createStore(reducer, initialState);

@@ -12,19 +12,24 @@
         if (selected === null) return;
         gameStore.dispatch({ type: "toggleEliminated", index: selected, value: n });
     }
+
+    function reset() {
+        gameStore.dispatch({ type: "resetEliminated", index: selected});
+    }
 </script>
 
 {#if show}
     <div class="number-pad">
         {#each Array(9) as _, idx}
             <button
-                class="num"
+                class="pad-btn num"
                 class:eliminated={eliminatedRow?.[idx]}
                 onclick={() => toggle(idx + 1)}
             >
                 {idx + 1}
             </button>
         {/each}
+        <button class="pad-btn action" onclick={() => reset()}>X</button>
     </div>
 {/if}
 
@@ -36,23 +41,37 @@
         margin-top: 1em;
     }
 
-    .num {
+    .pad-btn {
         width: 2em;
         height: 2em;
         font-size: 1.2em;
         cursor: pointer;
         border: 1px solid var(--border);
         border-radius: 4px;
+    }
+    
+    .action {
         background: var(--bg);
+        color: var(--text-h);
+        font-weight: bold;
+        margin-left: 2em;
+    }
+
+    .num {
+        background: var(--theme);
         color: var(--text-h);
     }
 
-    .num:hover {
+    .pad-btn:hover {
         background-color: var(--highlight);
     }
 
     .num.eliminated {
         opacity: 0.35;
-        text-decoration: line-through;
+        color: black;
+    }
+
+    .num.eliminated:hover {
+      opacity: 0.5;
     }
 </style>
