@@ -9,7 +9,9 @@
 
     const value = $derived($gameStore.values[i]);
     const given = $derived($gameStore.given[i]);
+    const checked = $derived($gameStore.checked[i]);
     const correct = $derived(isCorrect(i, value, SOLUTION));
+    const showIncorrect = $derived(!correct && checked)
 
     const isHovered = $derived.by(() => {
         const hovered = $hoverStore.hovered;
@@ -49,6 +51,7 @@
     class:hovered={isHovered}
     class:in-hovered-line={inHoveredLine}
     class:selected={$selectStore.selected === i}
+    class:incorrect={showIncorrect}
     onmouseenter={handleEnter}
     onmouseleave={handleLeave}
     onclick={handleClick}
@@ -58,8 +61,6 @@
     {:else}
         <input
             class="user-input"
-            class:correct={value !== 0 && correct}
-            class:incorrect={value !== 0 && !correct}
             value={value ? value : ""}
             maxlength="1"
             inputmode="numeric"
@@ -111,11 +112,7 @@
         outline: none;
     }
 
-    .user-input.correct {
-        color: green;
-    }
-
-    .user-input.incorrect {
-        color: red;
+    .incorrect {
+        background: pink;
     }
 </style>

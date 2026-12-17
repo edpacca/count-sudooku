@@ -38,7 +38,6 @@
         display: flex;
         gap: 0.5em;
         justify-content: center;
-        margin-top: 1em;
     }
 
     .pad-btn {
@@ -54,7 +53,7 @@
         background: var(--bg);
         color: var(--text-h);
         font-weight: bold;
-        margin-left: 2em;
+        margin-left: 0.5em;
     }
 
     .num {
