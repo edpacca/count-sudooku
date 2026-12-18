@@ -4,17 +4,17 @@
 
     const selected = $derived($selectStore.selected);
     const show = $derived(selected !== null && !$gameStore.given[selected]);
-    const eliminatedRow = $derived(
-        selected !== null ? $gameStore.eliminated[selected] : null,
+    const candidatesRow = $derived(
+        selected !== null ? $gameStore.candidates[selected] : null,
     );
 
     function toggle(n: number) {
         if (selected === null) return;
-        gameStore.dispatch({ type: "toggleEliminated", index: selected, value: n });
+        gameStore.dispatch({ type: "toggleCandidate", index: selected, value: n });
     }
 
     function reset() {
-        gameStore.dispatch({ type: "resetEliminated", index: selected});
+        gameStore.dispatch({ type: "resetCandidates", index: selected});
     }
 </script>
 
@@ -23,7 +23,7 @@
         {#each Array(9) as _, idx}
             <button
                 class="pad-btn num"
-                class:eliminated={eliminatedRow?.[idx]}
+                class:candidates={candidatesRow?.[idx]}
                 onclick={() => toggle(idx + 1)}
             >
                 {idx + 1}
@@ -65,12 +65,12 @@
         background-color: var(--highlight);
     }
 
-    .num.eliminated {
+    .num.candidates {
         opacity: 0.35;
         color: black;
     }
 
-    .num.eliminated:hover {
+    .num.candidates:hover {
       opacity: 0.5;
     }
 </style>

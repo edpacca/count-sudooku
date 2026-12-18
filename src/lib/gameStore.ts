@@ -7,17 +7,20 @@ export type GameState = {
     values: BoardValues;
     given: boolean[];
     checked: boolean[];
-    eliminated: boolean[][];
+    candidates: boolean[][];
     lives: number;
 };
 
 export type GameAction =
     | { type: "setValue"; index: number; value: number }
-    | { type: "toggleEliminated"; index: number; value: number }
-    | { type: "resetEliminated"; index: number }
+    | { type: "toggleCandidate"; index: number; value: number }
+    | { type: "resetCandidates"; index: number }
     | { type: "setChecked"; }
     | { type: "resetChecked"; }
 
+function initialCandidates() { 
+  return Array(9).fill(false);
+}
 
 const reducer: Reducer<GameState, GameAction> = (state, action) => {
     switch (action.type) {
@@ -29,20 +32,20 @@ const reducer: Reducer<GameState, GameAction> = (state, action) => {
             checked[action.index] = false;
             return { ...state, checked, values };
         }
-        case "resetEliminated": {
+        case "resetCandidates": {
             if (state.given[action.index]) return state;
-            const eliminated = [...state.eliminated];
-            const rows = Array(9).fill(true)
-            eliminated[action.index] = rows;
-            return { ...state, eliminated };
+            const candidates = [...state.candidates];
+            const rows = initialCandidates();
+            candidates[action.index] = rows;
+            return { ...state, candidates };
         }
-        case "toggleEliminated": {
+        case "toggleCandidate": {
             if (state.given[action.index]) return state;
-            const eliminated = [...state.eliminated];
-            const row = [...eliminated[action.index]];
+            const candidates = [...state.candidates];
+            const row = [...candidates[action.index]];
             row[action.value - 1] = !row[action.value - 1];
-            eliminated[action.index] = row;
-            return { ...state, eliminated };
+            candidates[action.index] = row;
+            return { ...state, candidates };
         }
         case "setChecked": {
           const checked = [...state.checked];
@@ -73,7 +76,7 @@ const initialState: GameState = {
     values: [...PUZZLE],
     given: PUZZLE.map((v) => v !== 0),
     checked: Array(9*9).fill(false),
-    eliminated: PUZZLE.map(() => Array(9).fill(true)),
+    candidates: PUZZLE.map(() => initialCandidates()),
     lives: 2
 };
 
