@@ -36,17 +36,9 @@
   function handleClick() {
     selectStore.dispatch({ type: "select", i });
   }
-
-  function handleInput(e: Event) {
-    const raw = (e.target as HTMLInputElement).value;
-    const digit = Number(raw.slice(-1));
-    const next = digit >= 1 && digit <= 9 ? digit : 0;
-    (e.target as HTMLInputElement).value = next ? String(next) : "";
-    gameStore.dispatch({ type: "setValue", index: i, value: next });
-  }
 </script>
 
-<!-- svelte-ignore a11y_no_static_element_interactions -->
+<!-- svelte-ignore a11y_no_static_element_interactions, a11y_click_events_have_key_events -->
 <div
   class="tile center"
   class:hovered={isHovered}
@@ -59,7 +51,9 @@
 >
   {#if given}
     <span class="given">{value}</span>
-  {:else if candidates.some((c) => c)}
+  {:else if value > 0}
+    <span class="placed">{value}</span>
+  {:else}
     <div class="candidates__grid_container">
       {#each candidates as candidate, idx}
         <div class="candidates-tile">
@@ -71,14 +65,6 @@
         </div>
       {/each}
     </div>
-  {:else}
-    <input
-      class="user-input"
-      value={value ? value : ""}
-      maxlength="1"
-      inputmode="numeric"
-      oninput={handleInput}
-    />
   {/if}
 </div>
 
@@ -115,26 +101,15 @@
     aspect-ratio: 1;
     border: none;
     font-family: mono;
+    opacity: 0.8;
   }
 
   .given {
     font-weight: bold;
   }
 
-  .user-input {
-    width: 100%;
-    height: 100%;
-    border: none;
-    background: transparent;
-    text-align: center;
-    font-size: inherit;
-    font-family: inherit;
+  .placed {
     font-weight: bold;
-    padding: 0;
-  }
-
-  .user-input:focus {
-    outline: none;
   }
 
   .incorrect {

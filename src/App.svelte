@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Grid from "./Grid.svelte";
-	import NumberPad from "./NumberPad.svelte";
+	import CandidateSelection from "./CandidateSelection.svelte";
+	import PlacementSelection from "./PlacementSelection.svelte";
   import Lives from "./Lives.svelte";
   import { gameStore } from "./lib/gameStore";
 
@@ -17,7 +18,8 @@
 <main>
 	<Grid boards={BOARDS} />
   <div class="controls__container">
-    <NumberPad />
+    <PlacementSelection />
+    <CandidateSelection />
     <Lives/>
     <div>
       <button class="check-button" onclick={() => setChecked()}>Check</button>
